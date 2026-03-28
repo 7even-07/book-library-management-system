@@ -1,0 +1,53 @@
+{% extends 'books/base.html' %}
+
+{% block content %}
+
+<h3>Scrape Books</h3>
+
+<form method="post" id="scrapeForm">
+    {% csrf_token %}
+
+    <select name="category" class="form-control mb-2">
+        <option value="">Choose Category</option>
+        {% for value, label in categories %}
+            <option value="{{ value }}">{{ label }}</option>
+        {% endfor %}
+    </select>
+
+    <button class="btn btn-warning">Scrape</button>
+</form>
+
+<div id="loading" style="display: none;" class="mt-3">
+    <div class="spinner-border text-primary"></div>
+    <p>Scrapping in progress...</p>
+</div>
+
+{% if books %}
+    <table class="table mt-4">
+        <tr>
+            <th>Title</th>
+            <th>Category</th>
+            <th>Price</th>
+        </tr>
+
+        {% for book in books %}
+        <tr>
+            <td>{{ book.title }}</td>
+            <td>{{ book.category }}</td>
+            <td>{{ book.price }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+{% endif %}
+<script>
+    document.getElementById("scrapeForm").addEventListener("submit", function() {
+        document.getElementById("loading").style.display = "block";
+    });
+</script>
+
+{% if books%}
+<script>
+    alert("Scrapping completed successfully.")
+</script>
+{% endif %}
+{% endblock %}

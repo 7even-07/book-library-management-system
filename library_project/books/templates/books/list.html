@@ -1,0 +1,61 @@
+{% extends 'books/base.html' %}
+
+{% block content %}
+
+<h3>All Books</h3>
+
+<form method="get" class="row mb-3">
+    <div class="col">
+        <input type="text" name="q" placeholder="Search" class="form-control">
+    </div>
+
+    <div class="col">
+        <select name="category" class="form-control">
+            <option value="">All</option>
+            {% for value, label in categories %}
+                <option value="{{ value }}">{{ label }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="col">
+        <button class="btn btn-primary">Filter</button>
+    </div>
+</form>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Title</th>
+        <th>Category</th>
+        <th>Price</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for book in books %}
+    <tr>
+        <td>
+            <a href="{% url 'book_detail' book.id %}" style="text-decoration: none;">
+                {{ book.title }}
+            </a>
+        </td>
+        <td>{{ book.category }}</td>
+        <td>₹{{ book.price }}</td>
+        <td>
+            {% if request.user.is_authenticated %}
+
+                {% if request.user.groups.all.0.name == "Admin" or request.user.groups.all.0.name == "SuperAdmin" %}
+                    <a href="{% url 'edit_book' book.id %}" class="btn btn-sm btn-info">Edit</a>
+                {% endif %}
+
+                {% if request.user.groups.all.0.name == "SuperAdmin" %}
+                    <a href="{% url 'delete_book' book.id %}" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure you wants to delete this book ?')">Delete</a>
+                {% endif %}
+
+            {% endif %}
+        </td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+{% endblock %}

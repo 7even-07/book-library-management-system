@@ -1,0 +1,15 @@
+{% extends 'books/base.html' %}
+
+{% block content %}
+
+<div class="card-p4 shadow">
+    <h3 class="mb-3">{{ book.title }}</h3>
+
+    <p><strong>Category: </strong> {{ book.category }}</p>
+    <p><strong>Price: </strong> {{ book.price }}</p>
+
+    <h4>Description: </h4>
+    <p>{{ book.description }}</p>
+</div>
+
+{% endblock %}

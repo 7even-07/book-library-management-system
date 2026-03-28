@@ -1,0 +1,26 @@
+{% extends 'books/base.html' %}
+
+{% block content %}
+
+<h3>Add Book</h3>
+
+<form method="post">
+    {% csrf_token %}
+
+    <input name="title" class="form-control mb-2" placeholder="Title">
+
+    <select name="category" class="form-control mb-2">
+        <option value="">Choose Category</option>
+        {% for value, label in categories %}
+            <option value="{{ value }}">{{ label }}</option>
+        {% endfor %}
+    </select>
+
+    <input name="price" class="form-control mb-2" placeholder="Price">
+
+    <textarea name="description" class="form-control mb-2"></textarea>
+
+    <button class="btn btn-success">Add Book</button>
+</form>
+
+{% endblock %}
